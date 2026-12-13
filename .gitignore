@@ -1,0 +1,16 @@
+# Install package made by installer\Build-Package.ps1 (rebuild it any time)
+dist/
+
+# Build output (recreated by Rider or dotnet build)
+bin/
+obj/
+artifacts/
+
+# Editor settings
+.idea/
+.vs/
+*.user
+*.suo
+
+# Test results
+TestResults/

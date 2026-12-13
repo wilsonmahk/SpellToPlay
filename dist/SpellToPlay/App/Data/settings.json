@@ -1,7 +1,0 @@
-{
-  "challengeIntervalMinutes": 60,
-  "questionsPerChallenge": 5,
-  "rewardMinutes": 60,
-  "restMinutes": 30,
-  "enableVisualHints": true
-}
