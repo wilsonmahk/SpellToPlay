@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <circle cx="400" cy="300" r="270" fill="#E3F2FD"/>
+  <g stroke="#2D2A32" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- speed lines -->
+    <line x1="50" y1="320" x2="110" y2="320" stroke="#90A4AE"/>
+    <line x1="30" y1="360" x2="110" y2="360" stroke="#90A4AE"/>
+    <line x1="60" y1="400" x2="110" y2="400" stroke="#90A4AE"/>
+    <!-- road -->
+    <rect x="70" y="466" width="660" height="22" rx="11" fill="#9AA5B1" stroke="none"/>
+    <!-- body -->
+    <path d="M140 400 Q140 335 200 328 L255 322 L315 242 Q325 228 345 228 L500 228 Q522 228 537 244 L605 322 L645 328 Q685 336 685 385 L685 405 Q685 425 665 425 L160 425 Q140 425 140 405 Z" fill="#E53935"/>
+    <!-- windows -->
+    <path d="M335 252 L290 318 L410 318 L410 252 Z" fill="#BBDEFB" stroke-width="6"/>
+    <path d="M432 252 L432 318 L575 318 L520 254 Z" fill="#BBDEFB" stroke-width="6"/>
+    <!-- door and handle -->
+    <line x1="421" y1="322" x2="421" y2="415" stroke-width="6"/>
+    <rect x="440" y="342" width="34" height="10" rx="5" fill="#2D2A32" stroke="none"/>
+    <!-- lights -->
+    <circle cx="662" cy="362" r="13" fill="#FFF59D" stroke-width="6"/>
+    <rect x="143" y="350" width="16" height="26" rx="5" fill="#FFB74D" stroke-width="6"/>
+    <!-- wheels -->
+    <circle cx="255" cy="430" r="52" fill="#37474F"/>
+    <circle cx="255" cy="430" r="22" fill="#CFD8DC" stroke-width="6"/>
+    <circle cx="565" cy="430" r="52" fill="#37474F"/>
+    <circle cx="565" cy="430" r="22" fill="#CFD8DC" stroke-width="6"/>
+  </g>
+  <!-- shine -->
+  <path d="M360 244 L480 244" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+</svg>

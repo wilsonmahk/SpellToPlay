@@ -1,0 +1,41 @@
+<Window x:Class="SpellToPlay.Views.RestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SpellToPlay.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="Rest time"
+        WindowStyle="None" WindowState="Maximized" ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True"
+        Background="{StaticResource SuccessSoftBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI">
+
+    <!-- Laid out at 1600x900 and scaled to fit any screen, like the challenge. -->
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1600" Height="900">
+            <Button Content="🔒 Parent" Click="OnParent"
+                    Style="{StaticResource QuietButton}" Focusable="False"
+                    HorizontalAlignment="Right" VerticalAlignment="Top" Margin="48,28" />
+
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="🌳" FontSize="140" HorizontalAlignment="Center" FontFamily="Segoe UI Emoji" />
+                <TextBlock Text="Time for a rest!" FontSize="96" FontWeight="Bold" HorizontalAlignment="Center"
+                           Foreground="{StaticResource SuccessBrush}" />
+                <TextBlock Text="Rest your eyes. Have a drink, stretch, or play away from the screen."
+                           FontSize="36" HorizontalAlignment="Center" Margin="0,16,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+
+                <Border Background="{StaticResource CardBrush}" CornerRadius="24" Padding="64,24" Margin="0,48,0,0"
+                        HorizontalAlignment="Center">
+                    <TextBlock Text="{Binding RestRemainingText}" FontSize="140" FontWeight="Bold"
+                               HorizontalAlignment="Center" AutomationProperties.Name="Rest time left" />
+                </Border>
+
+                <TextBlock Text="When the rest is over, finish the spelling challenge to earn more computer time."
+                           FontSize="30" Foreground="{StaticResource SubtleInkBrush}" HorizontalAlignment="Center"
+                           Margin="0,40,0,0" TextWrapping="Wrap" TextAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</Window>

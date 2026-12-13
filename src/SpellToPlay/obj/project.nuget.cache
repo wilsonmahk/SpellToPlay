@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "P0v4Wuhq8qk=",
+  "success": true,
+  "projectFilePath": "C:\\code\\SpellingProgram\\src\\SpellToPlay\\SpellToPlay.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\wilson\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\10.0.16\\microsoft.netcore.app.runtime.win-x64.10.0.16.nupkg.sha512",
+    "C:\\Users\\wilson\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\10.0.16\\microsoft.windowsdesktop.app.runtime.win-x64.10.0.16.nupkg.sha512",
+    "C:\\Users\\wilson\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\10.0.16\\microsoft.aspnetcore.app.runtime.win-x64.10.0.16.nupkg.sha512",
+    "C:\\Users\\wilson\\.nuget\\packages\\microsoft.windows.sdk.net.ref\\10.0.19041.57\\microsoft.windows.sdk.net.ref.10.0.19041.57.nupkg.sha512"
+  ],
+  "logs": []
+}

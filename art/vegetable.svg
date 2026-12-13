@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <circle cx="400" cy="300" r="270" fill="#E8F5E9"/>
+  <ellipse cx="400" cy="525" rx="290" ry="22" fill="#C8E6C9"/>
+  <g stroke="#2D2A32" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- carrot -->
+    <g transform="rotate(-18 200 400)">
+      <path d="M185 285 Q170 230 150 215" fill="none" stroke="#43A047" stroke-width="14"/>
+      <path d="M200 285 Q200 220 205 195" fill="none" stroke="#43A047" stroke-width="14"/>
+      <path d="M215 285 Q235 230 260 220" fill="none" stroke="#43A047" stroke-width="14"/>
+      <path d="M150 295 Q200 275 250 295 L210 515 Q200 535 190 515 Z" fill="#FB8C00"/>
+      <line x1="170" y1="340" x2="195" y2="340" stroke-width="6"/>
+      <line x1="205" y1="390" x2="228" y2="390" stroke-width="6"/>
+      <line x1="180" y1="440" x2="200" y2="440" stroke-width="6"/>
+    </g>
+    <!-- broccoli -->
+    <path d="M372 515 L382 340 L418 340 L428 515 Z" fill="#9CCC65"/>
+    <circle cx="335" cy="300" r="62" fill="#43A047"/>
+    <circle cx="465" cy="300" r="62" fill="#43A047"/>
+    <circle cx="400" cy="240" r="72" fill="#43A047"/>
+    <circle cx="400" cy="325" r="55" fill="#43A047"/>
+    <!-- tomato -->
+    <circle cx="610" cy="440" r="82" fill="#E53935"/>
+    <ellipse cx="582" cy="368" rx="30" ry="11" fill="#43A047" stroke-width="5" transform="rotate(15 582 368)"/>
+    <ellipse cx="638" cy="368" rx="30" ry="11" fill="#43A047" stroke-width="5" transform="rotate(-15 638 368)"/>
+    <ellipse cx="610" cy="370" rx="12" ry="12" fill="#43A047" stroke-width="5"/>
+    <path d="M610 360 Q608 340 620 330" fill="none" stroke-width="7"/>
+  </g>
+  <!-- shines -->
+  <ellipse cx="580" cy="415" rx="16" ry="24" fill="#ffffff" opacity="0.6"/>
+  <circle cx="375" cy="215" r="12" fill="#ffffff" opacity="0.35"/>
+</svg>

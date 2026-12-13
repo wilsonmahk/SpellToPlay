@@ -1,0 +1,7 @@
+[
+  { "id": 1, "word": "shoulder",    "level": 1, "category": "Body",      "imagePath": "Images/shoulder.png" },
+  { "id": 2, "word": "vehicle",     "level": 1, "category": "Transport", "imagePath": "Images/vehicle.png" },
+  { "id": 3, "word": "temperature", "level": 1, "category": "Weather",   "imagePath": "Images/temperature.png" },
+  { "id": 4, "word": "vegetable",   "level": 1, "category": "Food",      "imagePath": "Images/vegetable.png" },
+  { "id": 5, "word": "neighbour",   "level": 1, "category": "People",    "imagePath": "Images/neighbour.png" }
+]

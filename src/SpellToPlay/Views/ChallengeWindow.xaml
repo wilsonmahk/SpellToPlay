@@ -1,0 +1,236 @@
+<Window x:Class="SpellToPlay.Views.ChallengeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SpellToPlay.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:ChallengeViewModel}"
+        Title="Spelling challenge"
+        WindowStyle="None" WindowState="Maximized" ResizeMode="NoResize" ShowInTaskbar="False"
+        Background="{StaticResource PaperBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis" />
+    </Window.Resources>
+
+    <!-- Everything is laid out at 1600x900 and scaled to fit any screen. -->
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1600" Height="900">
+
+            <!-- ===== Spelling question ===== -->
+            <Grid Margin="48,28" Visibility="{Binding IsInProgress, Converter={StaticResource BoolToVis}}">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="130" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Progress and stop -->
+                <DockPanel Grid.Row="0" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Content="✕  Stop"
+                            Command="{Binding StopCommand}"
+                            Visibility="{Binding ShowStopButton, Converter={StaticResource BoolToVis}}"
+                            Style="{StaticResource QuietButton}"
+                            Focusable="False" IsCancel="True" />
+                    <Button DockPanel.Dock="Right" Content="🔒 Parent"
+                            Command="{Binding ParentCommand}"
+                            Visibility="{Binding IsLocked, Converter={StaticResource BoolToVis}}"
+                            Style="{StaticResource QuietButton}"
+                            Focusable="False" />
+                    <TextBlock DockPanel.Dock="Left" Text="{Binding ProgressText}"
+                               FontSize="30" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <ItemsControl DockPanel.Dock="Left" ItemsSource="{Binding ProgressDots}"
+                                  Margin="24,0,0,0" VerticalAlignment="Center" Focusable="False">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Ellipse Width="28" Height="28" Margin="6,0">
+                                    <Ellipse.Style>
+                                        <Style TargetType="Ellipse">
+                                            <Setter Property="Fill" Value="{StaticResource DotEmptyBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Done}" Value="True">
+                                                    <Setter Property="Fill" Value="{StaticResource SuccessBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Ellipse.Style>
+                                </Ellipse>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+
+                <!-- Picture card -->
+                <Border Grid.Row="1" Background="{StaticResource CardBrush}" CornerRadius="32"
+                        Margin="0,20,0,8" Padding="32,20" Width="1100">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Image Grid.Row="0" Source="{Binding Picture}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"
+                               Visibility="{Binding HasImage, Converter={StaticResource BoolToVis}}" />
+                        <Viewbox Grid.Row="0" Stretch="Uniform" StretchDirection="DownOnly"
+                                 Visibility="{Binding ShowEmoji, Converter={StaticResource BoolToVis}}">
+                            <TextBlock Text="{Binding Emoji}" FontFamily="Segoe UI Emoji" FontSize="230"
+                                       Foreground="{StaticResource PrimaryBrush}" />
+                        </Viewbox>
+                        <!-- Read the word aloud. Not focusable, so typing carries on in the answer box. -->
+                        <StackPanel Grid.Row="0" HorizontalAlignment="Right" VerticalAlignment="Top"
+                                    Visibility="{Binding ShowSpeechButtons, Converter={StaticResource BoolToVis}}">
+                            <Button Content="🔊 Hear it" Command="{Binding HearCommand}"
+                                    Style="{StaticResource QuietButton}" Focusable="False" FontSize="26" MinWidth="200"
+                                    AutomationProperties.Name="Hear it" />
+                            <Button Content="🐢 Slowly" Command="{Binding HearSlowlyCommand}"
+                                    Style="{StaticResource QuietButton}" Focusable="False" FontSize="26" MinWidth="200"
+                                    Margin="0,12,0,0" AutomationProperties.Name="Slowly" />
+                        </StackPanel>
+                        <TextBlock Grid.Row="1" Text="{Binding Clue}" FontSize="44" FontWeight="SemiBold"
+                                   TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,0"
+                                   Visibility="{Binding HasClue, Converter={StaticResource BoolToVis}}" />
+                    </Grid>
+                </Border>
+
+                <!-- Letter hints (fixed height so the layout never jumps) -->
+                <StackPanel Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                            Visibility="{Binding ShowTiles, Converter={StaticResource BoolToVis}}">
+                    <ItemsControl ItemsSource="{Binding Tiles}" Focusable="False" HorizontalAlignment="Center">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Width="68" Height="84" Margin="5,0" CornerRadius="12"
+                                        BorderThickness="3" BorderBrush="{StaticResource InkBrush}">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{StaticResource CardBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Highlight}" Value="True">
+                                                    <Setter Property="Background" Value="{StaticResource PatternBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Letter}" FontSize="50" FontWeight="Bold"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                    <TextBlock Text="Yellow boxes show double letters." FontSize="22" Margin="0,8,0,0"
+                               Foreground="{StaticResource SubtleInkBrush}" HorizontalAlignment="Center"
+                               Visibility="{Binding ShowPatternLegend, Converter={StaticResource BoolToVis}}" />
+                </StackPanel>
+
+                <!-- Answer box and main button -->
+                <StackPanel Grid.Row="3" HorizontalAlignment="Center" Margin="0,8">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBox x:Name="AnswerBox"
+                                 Text="{Binding Answer, UpdateSourceTrigger=PropertyChanged}"
+                                 IsReadOnly="{Binding IsAnswerLocked}"
+                                 MaxLength="{Binding MaxAnswerLength}"
+                                 AutomationProperties.Name="Type the word"
+                                 Width="720" Height="100" FontSize="58" FontWeight="SemiBold"
+                                 Padding="20,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                 BorderThickness="4" BorderBrush="{StaticResource PrimaryBrush}"
+                                 SpellCheck.IsEnabled="False" InputMethod.IsInputMethodEnabled="False" />
+                        <!-- Not focusable, so the typing box always keeps the cursor. Enter presses it. -->
+                        <Button Content="{Binding PrimaryButtonText}"
+                                Command="{Binding ContinueCommand}"
+                                Style="{StaticResource BigButton}"
+                                Focusable="False" IsDefault="True"
+                                FontSize="40" MinWidth="260" Margin="24,0,0,0" />
+                    </StackPanel>
+                    <!-- Live letter counter, centred under the typing box. -->
+                    <TextBlock Text="{Binding LetterCountText}" Width="720" HorizontalAlignment="Left"
+                               TextAlignment="Center" FontSize="28" FontWeight="SemiBold" Margin="0,6,0,0"
+                               Visibility="{Binding ShowLetterCount, Converter={StaticResource BoolToVis}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource SubtleInkBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding HasAllLetters}" Value="True">
+                                        <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+
+                <!-- Feedback -->
+                <Border Grid.Row="4" Height="86" CornerRadius="20" Margin="0,12,0,0" Width="1100"
+                        BorderThickness="3">
+                    <Border.Style>
+                        <Style TargetType="Border">
+                            <Setter Property="Background" Value="Transparent" />
+                            <Setter Property="BorderBrush" Value="Transparent" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding FeedbackKind}" Value="Correct">
+                                    <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource SuccessBrush}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding FeedbackKind}" Value="TryAgain">
+                                    <Setter Property="Background" Value="{StaticResource GentleSoftBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource FocusBrush}" />
+                                </DataTrigger>
+                                <DataTrigger Binding="{Binding FeedbackKind}" Value="Info">
+                                    <Setter Property="Background" Value="{StaticResource InfoSoftBrush}" />
+                                    <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Border.Style>
+                    <TextBlock Text="{Binding FeedbackText}" FontSize="36" FontWeight="SemiBold"
+                               HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding FeedbackKind}" Value="Correct">
+                                        <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                                    </DataTrigger>
+                                    <DataTrigger Binding="{Binding FeedbackKind}" Value="TryAgain">
+                                        <Setter Property="Foreground" Value="{StaticResource GentleBrush}" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </Border>
+            </Grid>
+
+            <!-- ===== Celebration ===== -->
+            <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center"
+                        Visibility="{Binding IsComplete, Converter={StaticResource BoolToVis}}">
+                <TextBlock Text="🏆" FontFamily="Segoe UI Emoji" FontSize="220"
+                           Foreground="{StaticResource FocusBrush}" HorizontalAlignment="Center" />
+                <TextBlock Text="You did it!" FontSize="96" FontWeight="Bold"
+                           Foreground="{StaticResource SuccessBrush}" HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding CompletionText}" FontSize="44" HorizontalAlignment="Center" Margin="0,8,0,0" />
+                <TextBlock Text="{Binding RewardText}" FontSize="44" FontWeight="SemiBold"
+                           Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center" Margin="0,8,0,0"
+                           Visibility="{Binding HasRewardText, Converter={StaticResource BoolToVis}}" />
+                <Border Height="40" />
+                <Button x:Name="FinishButton" Content="Finish ➜"
+                        Command="{Binding FinishCommand}"
+                        IsEnabled="{Binding IsComplete}"
+                        Style="{StaticResource BigButton}"
+                        FontSize="44" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+    </Viewbox>
+</Window>

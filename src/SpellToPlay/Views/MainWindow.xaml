@@ -1,0 +1,56 @@
+<Window x:Class="SpellToPlay.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:SpellToPlay.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="Spell to Play"
+        Width="900" Height="660" MinWidth="640" MinHeight="500"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PaperBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI">
+
+    <Grid Margin="24">
+        <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+            <StackPanel Width="760" HorizontalAlignment="Center" VerticalAlignment="Center">
+
+                <TextBlock Text="Spell to Play" FontSize="52" FontWeight="Bold" HorizontalAlignment="Center" />
+
+                <!-- Countdown -->
+                <Border Background="{StaticResource CardBrush}" CornerRadius="28" Padding="32,20" Margin="0,20,0,28"
+                        HorizontalAlignment="Center" MinWidth="520">
+                    <StackPanel>
+                        <TextBlock Text="{Binding RemainingText}" FontSize="72" FontWeight="Bold"
+                                   Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center" />
+                        <TextBlock Text="{Binding StatusText}" FontSize="22" TextWrapping="Wrap" TextAlignment="Center"
+                                   Foreground="{StaticResource SubtleInkBrush}" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Want to practise?" FontSize="22" FontWeight="SemiBold" Margin="0,0,0,8"
+                           HorizontalAlignment="Center" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <ComboBox ItemsSource="{Binding Levels}"
+                              SelectedItem="{Binding SelectedLevel}"
+                              DisplayMemberPath="Name"
+                              AutomationProperties.Name="Choose your words"
+                              FontSize="24" Width="340" Padding="12,8" VerticalContentAlignment="Center" />
+                    <Button Content="Practise now ➜"
+                            Command="{Binding PractiseCommand}"
+                            Style="{StaticResource BigButton}"
+                            FontSize="28" Margin="16,0,0,0" />
+                </StackPanel>
+
+                <TextBlock Text="{Binding Summary}" FontSize="18" Foreground="{StaticResource SubtleInkBrush}"
+                           HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" Margin="0,20,0,0" />
+            </StackPanel>
+        </Viewbox>
+
+        <Button Content="🔒 Parent" Command="{Binding ParentCommand}"
+                Style="{StaticResource QuietButton}" FontSize="18"
+                HorizontalAlignment="Right" VerticalAlignment="Bottom" />
+    </Grid>
+</Window>

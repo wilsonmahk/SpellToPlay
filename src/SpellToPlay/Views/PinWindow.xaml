@@ -1,0 +1,32 @@
+<Window x:Class="SpellToPlay.Views.PinWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Parent PIN"
+        SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" Topmost="True" ShowInTaskbar="False"
+        Background="{StaticResource PaperBrush}"
+        Foreground="{StaticResource InkBrush}"
+        FontFamily="Segoe UI">
+    <StackPanel Margin="32" Width="440">
+        <TextBlock x:Name="HeadingText" FontSize="28" FontWeight="Bold" TextWrapping="Wrap" />
+        <TextBlock x:Name="MessageText" FontSize="18" TextWrapping="Wrap" Margin="0,8,0,20"
+                   Foreground="{StaticResource SubtleInkBrush}" />
+
+        <Label Content="_PIN" Target="{Binding ElementName=PinBox}" FontSize="18" Padding="0,0,0,4" />
+        <PasswordBox x:Name="PinBox" FontSize="28" Padding="8" MaxLength="8" />
+
+        <StackPanel x:Name="ConfirmPanel" Margin="0,16,0,0">
+            <Label Content="Type the PIN _again" Target="{Binding ElementName=ConfirmBox}" FontSize="18" Padding="0,0,0,4" />
+            <PasswordBox x:Name="ConfirmBox" FontSize="28" Padding="8" MaxLength="8" />
+        </StackPanel>
+
+        <TextBlock x:Name="ErrorText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,12,0,0"
+                   Foreground="{StaticResource GentleBrush}" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Cancel" IsCancel="True" Style="{StaticResource QuietButton}" Margin="0,0,12,0" />
+            <Button Content="OK" IsDefault="True" Click="OnOk"
+                    Style="{StaticResource BigButton}" FontSize="22" Padding="32,8" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <circle cx="400" cy="300" r="270" fill="#F3E5F5"/>
+  <g stroke="#2D2A32" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <!-- ears and neck -->
+    <circle cx="302" cy="225" r="22" fill="#F6C9A0"/>
+    <circle cx="498" cy="225" r="22" fill="#F6C9A0"/>
+    <rect x="368" y="290" width="64" height="80" fill="#F6C9A0"/>
+    <!-- t-shirt -->
+    <path d="M205 600 L205 470 Q205 380 320 360 L480 360 Q595 380 595 470 L595 600 Z" fill="#42A5F5"/>
+    <path d="M355 362 Q400 400 445 362" fill="#F6C9A0" stroke-width="6"/>
+    <!-- head -->
+    <circle cx="400" cy="215" r="100" fill="#F6C9A0"/>
+    <path d="M300 210 Q295 110 400 108 Q505 110 500 210 Q470 160 400 162 Q330 160 300 210 Z" fill="#5D4037"/>
+    <circle cx="365" cy="222" r="10" fill="#2D2A32" stroke="none"/>
+    <circle cx="435" cy="222" r="10" fill="#2D2A32" stroke="none"/>
+    <path d="M362 262 Q400 292 438 262" fill="none" stroke-width="7"/>
+    <circle cx="340" cy="255" r="12" fill="#F48FB1" stroke="none" opacity="0.6"/>
+    <circle cx="460" cy="255" r="12" fill="#F48FB1" stroke="none" opacity="0.6"/>
+  </g>
+  <!-- shoulder highlight -->
+  <circle cx="262" cy="405" r="66" fill="none" stroke="#FFEB3B" stroke-width="18" opacity="0.8"/>
+  <circle cx="262" cy="405" r="66" fill="none" stroke="#E65100" stroke-width="7" stroke-dasharray="16 12"/>
+  <!-- arrow pointing to the shoulder -->
+  <g stroke="#E53935" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M80 180 Q110 320 200 365"/>
+    <polyline points="160,375 205,368 188,325"/>
+  </g>
+</svg>

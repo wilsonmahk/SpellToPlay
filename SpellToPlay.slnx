@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SpellToPlay.Core/SpellToPlay.Core.csproj" />
+    <Project Path="src/SpellToPlay.Watchdog/SpellToPlay.Watchdog.csproj" />
+    <Project Path="src/SpellToPlay/SpellToPlay.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SpellToPlay.Tests/SpellToPlay.Tests.csproj" />
+  </Folder>
+</Solution>

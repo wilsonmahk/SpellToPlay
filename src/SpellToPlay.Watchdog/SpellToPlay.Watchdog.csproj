@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyTitle>Spell to Play watchdog</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Official Microsoft package that lets a .NET program run as a Windows service. -->
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SpellToPlay.Core\SpellToPlay.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SpellToPlay.Tests" />
+  </ItemGroup>
+
+</Project>
