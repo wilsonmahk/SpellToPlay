@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <circle cx="400" cy="300" r="270" fill="#FFF3E0"/>
+  <rect x="40" y="480" width="720" height="60" rx="20" fill="#AED581"/>
+  <path d="M370 540 L380 420 L170 330 M420 540 L410 420 L630 330" fill="none" stroke="#D7CCC8" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/>
+  <g stroke="#2D2A32" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M140 250 L170 340 L200 250 Z" fill="#FFCC80"/>
+    <circle cx="170" cy="225" r="38" fill="#F48FB1"/>
+    <circle cx="630" cy="270" r="55" fill="#FFFFFF"/>
+    <path d="M630 246 L653 263 L644 290 L616 290 L607 263 Z" fill="#2D2A32" stroke-width="4"/>
+    <path d="M630 246 V216 M653 263 L682 254 M644 290 L662 315 M616 290 L598 315 M607 263 L578 254" fill="none" stroke-width="4"/>
+    <rect x="365" y="390" width="70" height="105" rx="26" fill="#42A5F5"/>
+    <circle cx="400" cy="350" r="38" fill="#F6C9A0"/>
+    <path d="M362 345 Q362 306 400 306 Q438 306 438 345 Q420 326 400 328 Q380 326 362 345 Z" fill="#6D4C41" stroke-width="6"/>
+    <path d="M432 430 Q462 410 425 388" fill="none" stroke-width="12"/>
+    <circle cx="421" cy="384" r="11" fill="#F6C9A0" stroke-width="6"/>
+    <path d="M388 370 L404 368" fill="none" stroke-width="5"/>
+  </g>
+  <circle cx="389" cy="350" r="4.5" fill="#2D2A32"/>
+  <circle cx="411" cy="350" r="4.5" fill="#2D2A32"/>
+  <g stroke="#2D2A32" stroke-width="6" fill="#FFFFFF">
+    <circle cx="372" cy="296" r="8"/>
+    <circle cx="360" cy="268" r="13"/>
+    <ellipse cx="400" cy="160" rx="120" ry="82"/>
+  </g>
+  <g stroke="#2D2A32" stroke-width="5" stroke-linejoin="round">
+    <path d="M323 150 L337 196 L351 150 Z" fill="#FFCC80"/>
+    <circle cx="337" cy="138" r="18" fill="#F48FB1"/>
+    <circle cx="465" cy="162" r="26" fill="#FFFFFF"/>
+    <path d="M465 150 L476 158 L472 171 L458 171 L454 158 Z" fill="#2D2A32" stroke-width="2"/>
+  </g>
+  <text x="401" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="80" font-weight="800" fill="#FB8C00" text-anchor="middle">?</text>
+</svg>

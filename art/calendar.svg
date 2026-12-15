@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <circle cx="400" cy="300" r="270" fill="#E3F2FD"/>
+  <g stroke="#2D2A32" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="190" y="110" width="420" height="420" rx="24" fill="#FFFDF7"/>
+    <path d="M190 134 Q190 110 214 110 L586 110 Q610 110 610 134 L610 200 L190 200 Z" fill="#E57373"/>
+    <rect x="262" y="80" width="22" height="60" rx="11" fill="#B0BEC5"/>
+    <rect x="389" y="80" width="22" height="60" rx="11" fill="#B0BEC5"/>
+    <rect x="516" y="80" width="22" height="60" rx="11" fill="#B0BEC5"/>
+  </g>
+  <g stroke="#B0BEC5" stroke-width="4">
+    <path d="M250 200 V522 M310 200 V522 M370 200 V522 M430 200 V522 M490 200 V522 M550 200 V522"/>
+    <path d="M194 264 H606 M194 328 H606 M194 392 H606 M194 456 H606"/>
+  </g>
+  <g font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#455A64" text-anchor="middle">
+    <text x="400" y="242">1</text><text x="460" y="242">2</text><text x="520" y="242">3</text><text x="580" y="242">4</text>
+    <text x="220" y="306">5</text><text x="280" y="306">6</text><text x="340" y="306">7</text><text x="400" y="306">8</text><text x="460" y="306">9</text><text x="520" y="306">10</text><text x="580" y="306">11</text>
+    <text x="220" y="370">12</text><text x="280" y="370">13</text><text x="340" y="370">14</text><text x="400" y="370">15</text><text x="460" y="370">16</text><text x="520" y="370">17</text><text x="580" y="370">18</text>
+    <text x="220" y="434">19</text><text x="280" y="434">20</text><text x="340" y="434">21</text><text x="400" y="434">22</text><text x="460" y="434">23</text><text x="520" y="434">24</text><text x="580" y="434">25</text>
+    <text x="220" y="498">26</text><text x="280" y="498">27</text><text x="340" y="498">28</text><text x="400" y="498">29</text><text x="460" y="498">30</text>
+  </g>
+  <circle cx="460" cy="360" r="27" fill="none" stroke="#E53935" stroke-width="6"/>
+  <g stroke="#2D2A32" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="640" y="400" width="110" height="70" rx="10" fill="#F8BBD0"/>
+    <path d="M640 425 Q667 440 695 425 Q722 440 750 425" fill="none"/>
+    <rect x="688" y="360" width="14" height="40" fill="#FFF59D"/>
+  </g>
+  <path d="M695 330 Q683 348 695 356 Q707 348 695 330 Z" fill="#FFB300"/>
+  <path d="M480 378 Q570 398 632 425" fill="none" stroke="#E53935" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round"/>
+</svg>

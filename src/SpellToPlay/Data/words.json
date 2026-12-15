@@ -3,5 +3,8 @@
   { "id": 2, "word": "vehicle",     "level": 1, "category": "Transport", "imagePath": "Images/vehicle.png" },
   { "id": 3, "word": "temperature", "level": 1, "category": "Weather",   "imagePath": "Images/temperature.png" },
   { "id": 4, "word": "vegetable",   "level": 1, "category": "Food",      "imagePath": "Images/vegetable.png" },
-  { "id": 5, "word": "neighbour",   "level": 1, "category": "People",    "imagePath": "Images/neighbour.png" }
+  { "id": 5, "word": "neighbour",   "level": 1, "category": "People",    "imagePath": "Images/neighbour.png" },
+  { "id": 6, "word": "calendar",    "level": 1, "category": "Time",      "imagePath": "Images/calendar.png" },
+  { "id": 7, "word": "decide",      "level": 1, "category": "Thinking",  "imagePath": "Images/decide.png" },
+  { "id": 8, "word": "different",   "level": 1, "category": "Thinking",  "imagePath": "Images/different.png" }
 ]
