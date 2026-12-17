@@ -120,6 +120,25 @@
                                     Style="{StaticResource QuietButton}" FontSize="16" Margin="12,0,0,0" />
                         </StackPanel>
 
+                        <CheckBox IsChecked="{Binding EnableSigns}" Margin="0,20,0,0" VerticalContentAlignment="Center">
+                            <TextBlock Text="Show the BSL fingerspelling (Sign it button)" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <TextBlock Text="Shows the whole word in signs. A word spelled after looking at the signs does not count as right first time."
+                                   Style="{StaticResource Hint}" />
+                        <TextBlock Text="Put one picture per letter, named a.png to z.png (or .jpg), in this folder:"
+                                   Style="{StaticResource Hint}" />
+                        <TextBox Text="{Binding SignsFolder, Mode=OneWay}" IsReadOnly="True" FontSize="15"
+                                 Margin="0,4,0,0" AutomationProperties.Name="Sign pictures folder" />
+                        <StackPanel Orientation="Horizontal" Margin="0,6,0,0">
+                            <Button Content="📂 Open folder" Command="{Binding OpenSignsFolderCommand}"
+                                    Style="{StaticResource QuietButton}" FontSize="16" />
+                        </StackPanel>
+                        <TextBlock Text="{Binding SignsStatusText}" Style="{StaticResource Hint}" TextWrapping="Wrap" />
+                        <CheckBox IsChecked="{Binding LeftHandedSigns}" Margin="0,12,0,0" VerticalContentAlignment="Center"
+                                  IsEnabled="{Binding EnableSigns}">
+                            <TextBlock Text="Left-handed signs (mirror the pictures)" TextWrapping="Wrap" />
+                        </CheckBox>
+
                         <Button Content="Save settings" Command="{Binding SaveSettingsCommand}"
                                 Style="{StaticResource BigButton}" FontSize="20" Padding="28,8"
                                 HorizontalAlignment="Left" Margin="0,24,0,0" />

@@ -324,15 +324,17 @@ public sealed class MainViewModel : ViewModelBase
             rewardMinutes: locked ? Store.Settings.RewardMinutes : null,
             onFinished: outcome => OnChallengeFinished(locked, outcome),
             onWordSpelled: RecordProgress,
-            speak: SpeakOrNull());
+            speak: SpeakOrNull(),
+            signPath: Store.Settings.EnableSigns ? SignLibrary.Default.PathFor : null,
+            mirrorSigns: Store.Settings.LeftHandedSigns);
 
         ChallengeRequested?.Invoke(this, challenge);
         CommandManager.InvalidateRequerySuggested();
     }
 
-    private void RecordProgress(SpellingWord word, int wrongTries)
+    private void RecordProgress(SpellingWord word, int wrongTries, bool helped)
     {
-        Store.Progress.Record(word, wrongTries, DateTime.UtcNow);
+        Store.Progress.Record(word, wrongTries, DateTime.UtcNow, helped);
         try
         {
             Store.SaveProgress();

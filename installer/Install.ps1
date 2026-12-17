@@ -120,7 +120,7 @@ if ($LASTEXITCODE -ge 8) { throw "Copying the files failed (robocopy code $LASTE
 
 # --- 5. Protected data folder: administrators and the service can change it, everyone else can only read ---
 Write-Host "Setting up $dataDir..."
-New-Item -ItemType Directory -Force $dataDir, (Join-Path $dataDir 'timers'), (Join-Path $dataDir 'Images') | Out-Null
+New-Item -ItemType Directory -Force $dataDir, (Join-Path $dataDir 'timers'), (Join-Path $dataDir 'Images'), (Join-Path $dataDir 'Signs') | Out-Null
 # Files left by an earlier install belong to SYSTEM: take ownership and clear read-only so they can be updated.
 takeown /F $dataDir /R /A /D Y 2>&1 | Out-Null
 attrib -R "$dataDir\*" /S /D 2>&1 | Out-Null
@@ -149,8 +149,10 @@ foreach ($file in 'words.json', 'settings.json') {
         Copy-Item (Join-Path $installDir "Data\$file") $target
     }
 }
-if ($oldData -and (Test-Path (Join-Path $oldData 'Images'))) {
-    Copy-Item (Join-Path $oldData 'Images\*') (Join-Path $dataDir 'Images') -Force -ErrorAction SilentlyContinue
+foreach ($folder in 'Images', 'Signs') {
+    if ($oldData -and (Test-Path (Join-Path $oldData $folder))) {
+        Copy-Item (Join-Path $oldData "$folder\*") (Join-Path $dataDir $folder) -Force -ErrorAction SilentlyContinue
+    }
 }
 
 # Which users the watchdog looks after. Its presence also switches the app into protected mode.

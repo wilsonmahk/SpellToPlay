@@ -27,6 +27,14 @@ Write-Host 'Building the watchdog service...'
 dotnet publish (Join-Path $root 'src\SpellToPlay.Watchdog\SpellToPlay.Watchdog.csproj') -c Release -r win-x64 --self-contained true -o (Join-Path $Output 'App\Watchdog') -nologo -v q
 if ($LASTEXITCODE -ne 0) { throw 'Building the watchdog failed.' }
 
+# Your BSL fingerspelling pictures in installer\Signs are built into the app (App\Signs). Report what is there.
+$have = Get-ChildItem (Join-Path $PSScriptRoot 'Signs') -File -ErrorAction SilentlyContinue |
+    Where-Object { $_.BaseName -match '^[a-zA-Z]$' -and $_.Extension -in '.png', '.jpg', '.jpeg' } |
+    ForEach-Object { $_.BaseName.ToLower() } | Sort-Object -Unique
+$missing = [char[]]'abcdefghijklmnopqrstuvwxyz' | ForEach-Object { "$_" } | Where-Object { $have -notcontains $_ }
+Write-Host "Sign pictures included: $(@($have).Count) of 26."
+if ($missing) { Write-Host "  Still needed: $($missing -join ' ')" }
+
 foreach ($file in 'Install.ps1', 'Uninstall.ps1', 'Reset.ps1', 'Install.cmd', 'Uninstall.cmd', 'Reset.cmd', 'README.txt') {
     Copy-Item (Join-Path $PSScriptRoot $file) $Output
 }

@@ -13,6 +13,9 @@
     <!-- Vocabulary, settings and pictures are copied next to the .exe so parents can edit them. -->
     <None Update="Data\**\*" CopyToOutputDirectory="PreserveNewest" />
     <None Update="Images\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The parent's BSL fingerspelling pictures, kept in installer\Signs, go next to the .exe in a Signs folder. -->
+    <None Include="..\..\installer\Signs\*.png;..\..\installer\Signs\*.jpg;..\..\installer\Signs\*.jpeg"
+          Link="Signs\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

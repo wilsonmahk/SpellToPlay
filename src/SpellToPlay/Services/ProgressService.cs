@@ -32,8 +32,11 @@ public sealed class ProgressService
 
     public WordProgress? Get(int wordId) => _byWordId.GetValueOrDefault(wordId);
 
-    /// <summary>Records one word spelled correctly, after <paramref name="wrongTries"/> wrong tries.</summary>
-    public void Record(SpellingWord word, int wrongTries, DateTime utcNow)
+    /// <summary>
+    /// Records one word spelled correctly, after <paramref name="wrongTries"/> wrong tries.
+    /// <paramref name="helped"/> means the child watched the word being fingerspelled, so it is not "right first time".
+    /// </summary>
+    public void Record(SpellingWord word, int wrongTries, DateTime utcNow, bool helped = false)
     {
         if (!_byWordId.TryGetValue(word.Id, out var progress))
         {
@@ -41,7 +44,7 @@ public sealed class ProgressService
             _byWordId[word.Id] = progress;
         }
 
-        var rightFirstTime = wrongTries <= 0;
+        var rightFirstTime = wrongTries <= 0 && !helped;
         progress.Word = word.Word;
         progress.TimesPractised++;
         progress.IncorrectCount += Math.Max(0, wrongTries);

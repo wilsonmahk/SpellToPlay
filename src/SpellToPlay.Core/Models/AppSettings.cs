@@ -22,6 +22,12 @@ public sealed class AppSettings
     /// <summary>The Windows voice to use, for example "Microsoft Hazel". Null picks a British English voice.</summary>
     public string? SpeechVoice { get; init; }
 
+    /// <summary>Show the Sign it button, which fingerspells the word in BSL (British Sign Language).</summary>
+    public bool EnableSigns { get; init; } = true;
+
+    /// <summary>Mirror the sign pictures for a left-handed child.</summary>
+    public bool LeftHandedSigns { get; init; }
+
     /// <summary>Which level the timed challenge uses. 0 means all levels.</summary>
     public int ChallengeLevel { get; init; }
 
@@ -36,5 +42,7 @@ public sealed class AppSettings
         ChallengeLevel = Math.Max(0, ChallengeLevel),
         EnableSpeech = EnableSpeech,
         SpeechVoice = string.IsNullOrWhiteSpace(SpeechVoice) ? null : SpeechVoice.Trim(),
+        EnableSigns = EnableSigns,
+        LeftHandedSigns = LeftHandedSigns,
     };
 }

@@ -15,6 +15,7 @@ public enum FeedbackKind
 
 public sealed record ProgressDot(bool Done);
 
+
 public enum ChallengeOutcome
 {
     /// <summary>Practice stopped early (only possible when not locked).</summary>
@@ -32,8 +33,10 @@ public sealed class ChallengeViewModel : ViewModelBase
     private readonly Func<string?, string?> _resolveImagePath;
     private readonly int? _rewardMinutes;
     private readonly Action<ChallengeOutcome>? _onFinished;
-    private readonly Action<SpellingWord, int>? _onWordSpelled;
+    private readonly Action<SpellingWord, int, bool>? _onWordSpelled;
     private readonly Action<string, bool>? _speak;
+    private readonly Func<char, string?>? _signPath;
+    private bool _usedSigns;
     private ChallengeOutcome? _outcome;
     private bool _finishedReported;
     private string _answer = "";
@@ -44,17 +47,27 @@ public sealed class ChallengeViewModel : ViewModelBase
     /// <param name="rewardMinutes">Shown on the celebration screen when completing earns time.</param>
     /// <param name="resolveImagePath">Turns a word's image path into a full file path, or null if missing.</param>
     /// <param name="onFinished">Called once, after the window has closed.</param>
-    /// <param name="onWordSpelled">Called each time a word is spelled correctly, with the number of wrong tries.</param>
+    /// <param name="onWordSpelled">
+    /// Called each time a word is spelled correctly, with the number of wrong tries and whether the signs were watched.
+    /// </param>
     /// <param name="speak">Reads a word aloud (word, slowly). Null hides the Hear it and Slowly buttons.</param>
+    /// <param name="signPath">
+    /// Finds the parent's BSL fingerspelling picture for a letter, or null. Null hides the Sign it button.
+    /// </param>
+    /// <param name="mirrorSigns">Flip the sign pictures for a left-handed child.</param>
     public ChallengeViewModel(
         ChallengeSession session,
         Func<string?, string?> resolveImagePath,
         bool isLocked = false,
         int? rewardMinutes = null,
         Action<ChallengeOutcome>? onFinished = null,
-        Action<SpellingWord, int>? onWordSpelled = null,
-        Action<string, bool>? speak = null)
+        Action<SpellingWord, int, bool>? onWordSpelled = null,
+        Action<string, bool>? speak = null,
+        Func<char, string?>? signPath = null,
+        bool mirrorSigns = false)
     {
+        _signPath = signPath;
+        MirrorSigns = mirrorSigns;
         _speak = speak;
         _session = session;
         _resolveImagePath = resolveImagePath;
@@ -68,6 +81,8 @@ public sealed class ChallengeViewModel : ViewModelBase
         ParentCommand = new RelayCommand(() => ParentUnlockRequested?.Invoke(this, EventArgs.Empty), () => IsLocked);
         HearCommand = new RelayCommand(() => Speak(slowly: false), () => _speak is not null && !_session.IsComplete);
         HearSlowlyCommand = new RelayCommand(() => Speak(slowly: true), () => _speak is not null && !_session.IsComplete);
+        SignCommand = new RelayCommand(OpenSigns, () => ShowSignButton);
+        CloseSignsCommand = new RelayCommand(CloseSigns, () => IsSigning);
         LoadPicture();
     }
 
@@ -87,6 +102,66 @@ public sealed class ChallengeViewModel : ViewModelBase
     public ICommand HearSlowlyCommand { get; }
 
     public bool ShowSpeechButtons => _speak is not null;
+
+    // ----- BSL fingerspelling -----
+
+    public ICommand SignCommand { get; }
+    public ICommand CloseSignsCommand { get; }
+
+    /// <summary>Only offered when every letter of the current word has a sign picture.</summary>
+    public bool ShowSignButton => _signPath is not null && !_session.IsComplete && SignLettersOf(_session.CurrentWord.Word)
+        is { Length: > 0 } letters && letters.All(c => _signPath(c) is not null);
+
+    /// <summary>The whole word's signs are showing in a row over the picture.</summary>
+    public bool IsSigning { get; private set; }
+
+    /// <summary>Flip the pictures for a left-handed child.</summary>
+    public bool MirrorSigns { get; }
+
+    public IReadOnlyList<ImageSource> SignPictures { get; private set; } = [];
+
+    // Letters only: spaces, hyphens and apostrophes have no fingerspelling.
+    private static string SignLettersOf(string word) =>
+        new(word.Trim().Where(char.IsLetter).Select(char.ToLowerInvariant).ToArray());
+
+    private void OpenSigns()
+    {
+        if (!ShowSignButton)
+        {
+            return;
+        }
+
+        var pictures = SignLettersOf(_session.CurrentWord.Word)
+            .Select(c => ImageLoader.TryLoad(_signPath!(c)))
+            .ToList();
+        if (pictures.Any(p => p is null))
+        {
+            return; // a picture could not be read; never show half a word
+        }
+
+        if (!_session.IsCurrentAnswered)
+        {
+            _usedSigns = true;
+        }
+
+        SignPictures = pictures!;
+        IsSigning = true;
+        RefreshSigns();
+    }
+
+    private void CloseSigns()
+    {
+        IsSigning = false;
+        SignPictures = [];
+        RefreshSigns();
+    }
+
+    private void RefreshSigns()
+    {
+        OnPropertyChanged(nameof(IsSigning));
+        OnPropertyChanged(nameof(SignPictures));
+        CommandManager.InvalidateRequerySuggested();
+    }
 
     public bool IsLocked { get; }
     public bool ShowStopButton => !IsLocked;
@@ -180,6 +255,12 @@ public sealed class ChallengeViewModel : ViewModelBase
         if (_session.IsCurrentAnswered)
         {
             _session.MoveNext();
+            _usedSigns = false;
+            if (IsSigning)
+            {
+                CloseSigns();
+            }
+
             Answer = "";
             SetFeedback(FeedbackKind.None, "");
             LoadPicture();
@@ -194,7 +275,7 @@ public sealed class ChallengeViewModel : ViewModelBase
                 break;
             case AnswerResult.Correct:
             case AnswerResult.Completed:
-                _onWordSpelled?.Invoke(_session.CurrentWord, _session.FailedAttempts);
+                _onWordSpelled?.Invoke(_session.CurrentWord, _session.FailedAttempts, _usedSigns);
                 SetFeedback(FeedbackKind.Correct, $"{Praise[(_session.CorrectCount - 1) % Praise.Length]} That's right!");
                 break;
             case AnswerResult.Incorrect:

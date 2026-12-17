@@ -119,14 +119,15 @@ if (Test-Path $dataDir) {
     attrib -R -S -H "$dataDir\*" /S /D 2>&1 | Out-Null
 
     $toSave = @('words.json', 'settings.json') | Where-Object { Test-Path (Join-Path $dataDir $_) }
-    if ($toSave -or (Test-Path (Join-Path $dataDir 'Images'))) {
+    $folders = @('Images', 'Signs') | Where-Object { Test-Path (Join-Path $dataDir $_) }
+    if ($toSave -or $folders) {
         New-Item -ItemType Directory -Force $backupDir | Out-Null
         foreach ($file in $toSave) { Copy-Item (Join-Path $dataDir $file) $backupDir -Force -ErrorAction SilentlyContinue }
-        if (Test-Path (Join-Path $dataDir 'Images')) {
-            New-Item -ItemType Directory -Force (Join-Path $backupDir 'Images') | Out-Null
-            Copy-Item (Join-Path $dataDir 'Images\*') (Join-Path $backupDir 'Images') -Force -ErrorAction SilentlyContinue
+        foreach ($folder in $folders) {
+            New-Item -ItemType Directory -Force (Join-Path $backupDir $folder) | Out-Null
+            Copy-Item (Join-Path $dataDir "$folder\*") (Join-Path $backupDir $folder) -Force -ErrorAction SilentlyContinue
         }
-        Write-Host "Backed up your words, settings and pictures to $backupDir"
+        Write-Host "Backed up your words, settings, pictures and signs to $backupDir"
     }
 }
 

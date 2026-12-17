@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.IO;
 using System.Windows.Input;
 using System.Windows.Media;
@@ -73,6 +74,7 @@ public sealed class SettingsViewModel : ViewModelBase
 
         SaveSettingsCommand = new RelayCommand(SaveSettings);
         TryVoiceCommand = new RelayCommand(TryVoice, () => VoiceChoices.Count > 1);
+        OpenSignsFolderCommand = new RelayCommand(OpenSignsFolder);
         NewWordCommand = new RelayCommand(StartNewWord);
         SaveWordCommand = new RelayCommand(SaveWord);
         RemoveImageCommand = new RelayCommand(RemoveImage, () => _editImagePath is not null || _pendingImageFile is not null);
@@ -102,15 +104,54 @@ public sealed class SettingsViewModel : ViewModelBase
     public ICommand SaveSettingsCommand { get; }
     public ICommand TryVoiceCommand { get; }
 
+    public ICommand OpenSignsFolderCommand { get; }
+
+    /// <summary>Where the parent puts the sign pictures, a.png to z.png.</summary>
+    public string SignsFolder => Signs.Folder;
+
+    /// <summary>Lets tests use a throwaway folder.</summary>
+    internal SignLibrary Signs { get; set; } = SignLibrary.Default;
+
+    public string SignsStatusText
+    {
+        get
+        {
+            var missing = Signs.MissingLetters();
+            return missing.Count switch
+            {
+                0 => "All 26 letters have a sign picture.",
+                26 => "No sign pictures yet. The Sign it button appears once every letter of a word has one.",
+                _ => $"{26 - missing.Count} of 26 letters have a picture. Still needed: {string.Join(" ", missing)}",
+            };
+        }
+    }
+
+    private void OpenSignsFolder()
+    {
+        Signs.TryCreateFolder();
+        if (Directory.Exists(Signs.Folder))
+        {
+            Process.Start(new ProcessStartInfo("explorer.exe", $"\"{Signs.Folder}\"") { UseShellExecute = true });
+        }
+
+        OnPropertyChanged(nameof(SignsStatusText));
+    }
+
     // ---------- Speech ----------
 
     public const string AutomaticVoice = "Automatic (British English)";
 
     private bool _enableSpeech;
+    private bool _enableSigns;
+    private bool _leftHandedSigns;
     private string _selectedVoice = AutomaticVoice;
     private SpeechService? _trialSpeech;
 
     public bool EnableSpeech { get => _enableSpeech; set => SetField(ref _enableSpeech, value); }
+
+    public bool EnableSigns { get => _enableSigns; set => SetField(ref _enableSigns, value); }
+
+    public bool LeftHandedSigns { get => _leftHandedSigns; set => SetField(ref _leftHandedSigns, value); }
 
     /// <summary>"Automatic" first, then the Windows voices on this computer.</summary>
     public IReadOnlyList<string> VoiceChoices { get; } = [AutomaticVoice, .. SpeechService.InstalledVoiceNames()];
@@ -185,6 +226,8 @@ public sealed class SettingsViewModel : ViewModelBase
         _restText = s.RestMinutes.ToString();
         _enableHints = s.EnableVisualHints;
         _enableSpeech = s.EnableSpeech;
+        _enableSigns = s.EnableSigns;
+        _leftHandedSigns = s.LeftHandedSigns;
         _selectedVoice = s.SpeechVoice is { } voice && VoiceChoices.Contains(voice) ? voice : AutomaticVoice;
         _challengeLevel = ChallengeLevelChoices.FirstOrDefault(c => c.Value == s.ChallengeLevel) ?? ChallengeLevelChoices[0];
     }
@@ -225,6 +268,8 @@ public sealed class SettingsViewModel : ViewModelBase
                 RestMinutes = rest,
                 EnableVisualHints = EnableHints,
                 EnableSpeech = EnableSpeech,
+                EnableSigns = EnableSigns,
+                LeftHandedSigns = LeftHandedSigns,
                 SpeechVoice = ChosenVoiceOrNull,
                 ChallengeLevel = ChallengeLevel.Value,
             }, ParentPin);

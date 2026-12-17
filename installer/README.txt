@@ -40,6 +40,17 @@ Everyday use
   see progress, change your PIN, or exit.
 - "Exit" closes the app until your child next signs in.
 
+BSL fingerspelling pictures (Sign it button)
+--------------------------------------------
+- Easiest: before building the package, put one picture per letter in installer\Signs in the
+  project, named a.png to z.png (.jpg also works). They are built into the app.
+- To change a sign on one computer only, put a picture with the same name in
+  C:\ProgramData\SpellToPlay\Signs. Pictures there are used first. Use your administrator
+  account; Windows may ask you to confirm.
+- Parent > Settings shows which letters still need a picture, and has an "Open folder" button.
+- The Sign it button appears for a word once every letter in it has a picture.
+- Reinstalling and Reset keep the pictures in C:\ProgramData\SpellToPlay\Signs.
+
 If something goes wrong
 -----------------------
 - Sign in to your administrator account. If Spell to Play runs there too, use Parent > PIN > Exit.

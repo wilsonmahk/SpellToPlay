@@ -95,6 +95,55 @@
                                     Style="{StaticResource QuietButton}" Focusable="False" FontSize="26" MinWidth="200"
                                     Margin="0,12,0,0" AutomationProperties.Name="Slowly" />
                         </StackPanel>
+                        <Button Grid.Row="0" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                Content="🤟 Sign it" Command="{Binding SignCommand}"
+                                Visibility="{Binding ShowSignButton, Converter={StaticResource BoolToVis}}"
+                                Style="{StaticResource QuietButton}" Focusable="False" FontSize="26" MinWidth="200"
+                                AutomationProperties.Name="Sign it" />
+
+                        <!-- The whole word in BSL fingerspelling, in a row over the picture. Typing still works underneath. -->
+                        <Border Grid.Row="0" Background="{StaticResource CardBrush}"
+                                Visibility="{Binding IsSigning, Converter={StaticResource BoolToVis}}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Bottom" Content="✕ Close" Command="{Binding CloseSignsCommand}"
+                                        Style="{StaticResource QuietButton}" Focusable="False" FontSize="24" MinWidth="160"
+                                        HorizontalAlignment="Center" Margin="0,8,0,0"
+                                        AutomationProperties.Name="Close the signs" />
+                                <!-- Each sign is 200 x 200; long words shrink to fit the card. -->
+                                <Viewbox Stretch="Uniform" StretchDirection="DownOnly">
+                                    <ItemsControl ItemsSource="{Binding SignPictures}" Focusable="False">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Width="200" Height="200" Margin="6" CornerRadius="16" Padding="6"
+                                                        BorderThickness="3" BorderBrush="{StaticResource DotEmptyBrush}">
+                                                    <Image Source="{Binding}" Stretch="Uniform"
+                                                           RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+                                                        <Image.Style>
+                                                            <Style TargetType="Image">
+                                                                <Style.Triggers>
+                                                                    <DataTrigger Binding="{Binding DataContext.MirrorSigns, RelativeSource={RelativeSource AncestorType=ItemsControl}}" Value="True">
+                                                                        <Setter Property="RenderTransform">
+                                                                            <Setter.Value>
+                                                                                <ScaleTransform ScaleX="-1" />
+                                                                            </Setter.Value>
+                                                                        </Setter>
+                                                                    </DataTrigger>
+                                                                </Style.Triggers>
+                                                            </Style>
+                                                        </Image.Style>
+                                                    </Image>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Viewbox>
+                            </DockPanel>
+                        </Border>
                         <TextBlock Grid.Row="1" Text="{Binding Clue}" FontSize="44" FontWeight="SemiBold"
                                    TextWrapping="Wrap" TextAlignment="Center" Margin="0,12,0,0"
                                    Visibility="{Binding HasClue, Converter={StaticResource BoolToVis}}" />
