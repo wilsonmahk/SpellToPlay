@@ -66,3 +66,4 @@ If something goes wrong
 Updating
 --------
 Build a new package and run Install.cmd again. Your words, pictures and settings are kept.
+New words in the package are added to your list. Words you have deleted do not come back.

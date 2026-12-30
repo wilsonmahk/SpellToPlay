@@ -6,5 +6,8 @@
   { "id": 5, "word": "neighbour",   "level": 1, "category": "People",    "imagePath": "Images/neighbour.png" },
   { "id": 6, "word": "calendar",    "level": 1, "category": "Time",      "imagePath": "Images/calendar.png" },
   { "id": 7, "word": "decide",      "level": 1, "category": "Thinking",  "imagePath": "Images/decide.png" },
-  { "id": 8, "word": "different",   "level": 1, "category": "Thinking",  "imagePath": "Images/different.png" }
+  { "id": 8, "word": "different",   "level": 1, "category": "Thinking",  "imagePath": "Images/different.png" },
+  { "id": 9, "word": "language",    "level": 1, "category": "Communication", "imagePath": "Images/language.png" },
+  { "id": 10, "word": "muscle",      "level": 1, "category": "Body",      "imagePath": "Images/muscle.png" },
+  { "id": 11, "word": "queue",       "level": 1, "category": "People",    "imagePath": "Images/queue.png" }
 ]

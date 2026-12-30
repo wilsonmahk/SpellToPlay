@@ -149,6 +149,11 @@ foreach ($file in 'words.json', 'settings.json') {
         Copy-Item (Join-Path $installDir "Data\$file") $target
     }
 }
+# The list of app words already offered travels with the words, so deleted words do not come back.
+$offered = 'offered-words.json'
+if ($oldData -and (Test-Path (Join-Path $oldData $offered)) -and -not (Test-Path (Join-Path $dataDir $offered))) {
+    Copy-Item (Join-Path $oldData $offered) $dataDir
+}
 foreach ($folder in 'Images', 'Signs') {
     if ($oldData -and (Test-Path (Join-Path $oldData $folder))) {
         Copy-Item (Join-Path $oldData "$folder\*") (Join-Path $dataDir $folder) -Force -ErrorAction SilentlyContinue

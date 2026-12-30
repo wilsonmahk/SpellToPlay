@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#ffffff"/>
+  <circle cx="400" cy="300" r="270" fill="#E3F2FD"/>
+  <g stroke="#2D2A32" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(150 370) scale(1)">
+      <rect x="-52" y="50" width="104" height="130" rx="38" fill="#42A5F5"/>
+      <circle r="54" fill="#F6C9A0"/>
+      <path d="M-54 -5 Q-54 -59 0 -59 Q54 -59 54 -5 Q28 -31 0 -29 Q-28 -31 -54 -5 Z" fill="#D84315"/>
+      <circle cx="-15" cy="4" r="3" fill="#2D2A32" stroke-width="5"/><circle cx="15" cy="4" r="3" fill="#2D2A32" stroke-width="5"/>
+      <path d="M-15 24 Q0 38 15 24" fill="none" stroke-width="5"/>
+    </g>
+    <g transform="translate(400 370) scale(1)">
+      <rect x="-52" y="50" width="104" height="130" rx="38" fill="#FFB74D"/>
+      <circle r="54" fill="#8D5524"/>
+      <path d="M-54 -5 Q-54 -59 0 -59 Q54 -59 54 -5 Q28 -31 0 -29 Q-28 -31 -54 -5 Z" fill="#2D2A32"/>
+      <circle cx="-15" cy="4" r="3" fill="#2D2A32" stroke-width="5"/><circle cx="15" cy="4" r="3" fill="#2D2A32" stroke-width="5"/>
+      <path d="M-15 24 Q0 38 15 24" fill="none" stroke-width="5"/>
+    </g>
+    <g transform="translate(650 370) scale(1)">
+      <rect x="-52" y="50" width="104" height="130" rx="38" fill="#81C784"/>
+      <circle r="54" fill="#F1C27D"/>
+      <path d="M-54 -5 Q-54 -59 0 -59 Q54 -59 54 -5 Q28 -31 0 -29 Q-28 -31 -54 -5 Z" fill="#2D2A32"/>
+      <circle cx="-15" cy="4" r="3" fill="#2D2A32" stroke-width="5"/><circle cx="15" cy="4" r="3" fill="#2D2A32" stroke-width="5"/>
+      <path d="M-15 24 Q0 38 15 24" fill="none" stroke-width="5"/>
+    </g>
+    <path d="M60 110 H240 Q262 110 262 132 V218 Q262 240 240 240 H172 L150 284 L132 240 H60 Q38 240 38 218 V132 Q38 110 60 110 Z" fill="#BBDEFB"/>
+    <path d="M310 110 H490 Q512 110 512 132 V218 Q512 240 490 240 H422 L400 284 L382 240 H310 Q288 240 288 218 V132 Q288 110 310 110 Z" fill="#FFE0B2"/>
+    <path d="M560 110 H740 Q762 110 762 132 V218 Q762 240 740 240 H672 L650 284 L632 240 H560 Q538 240 538 218 V132 Q538 110 560 110 Z" fill="#C8E6C9"/>
+    <rect x="50" y="516" width="700" height="34" rx="12" fill="#AED581"/>
+  </g>
+  <g font-family="Segoe UI, Microsoft YaHei, Arial, sans-serif" font-size="48" font-weight="700" fill="#2D2A32" text-anchor="middle">
+    <text x="150" y="192">Hello!</text>
+    <text x="400" y="192">Bonjour!</text>
+    <text x="650" y="194">你好!</text>
+  </g>
+</svg>

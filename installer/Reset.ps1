@@ -118,7 +118,7 @@ if (Test-Path $dataDir) {
     icacls $dataDir /grant '*S-1-5-32-544:(OI)(CI)F' /T /C /Q 2>&1 | Out-Null
     attrib -R -S -H "$dataDir\*" /S /D 2>&1 | Out-Null
 
-    $toSave = @('words.json', 'settings.json') | Where-Object { Test-Path (Join-Path $dataDir $_) }
+    $toSave = @('words.json', 'settings.json', 'offered-words.json') | Where-Object { Test-Path (Join-Path $dataDir $_) }
     $folders = @('Images', 'Signs') | Where-Object { Test-Path (Join-Path $dataDir $_) }
     if ($toSave -or $folders) {
         New-Item -ItemType Directory -Force $backupDir | Out-Null

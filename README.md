@@ -16,7 +16,7 @@ Difficult words come up more often. A word is "Known" after being right first ti
 
 ## Where data lives
 
-Everything that changes is kept per Windows user in `%LocalAppData%\SpellToPlay`: `words.json`, `settings.json`, `progress.json`, `timer.json`, `parent.json` and an `Images` folder for pictures added in the app. On first run, `words.json` and `settings.json` are copied from the app's `Data` folder. After that, edit words and settings in Parent options; editing the app's `Data` folder only affects new users.
+Everything that changes is kept per Windows user in `%LocalAppData%\SpellToPlay`: `words.json`, `settings.json`, `progress.json`, `timer.json`, `parent.json` and an `Images` folder for pictures added in the app. On first run, `words.json` and `settings.json` are copied from the app's `Data` folder. After that, edit words and settings in Parent options; new words added to the app's `Data/words.json` are added to the saved list at the next start (by the watchdog service when installed). Other edits there only affect new users. Saved words are never changed, and deleted words do not come back: `offered-words.json` records which app words have already been offered.
 
 ## How the timer and lock work
 

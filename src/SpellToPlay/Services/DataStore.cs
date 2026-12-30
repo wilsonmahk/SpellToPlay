@@ -6,7 +6,8 @@ namespace SpellToPlay.Services;
 /// <summary>
 /// Owns the parent-editable data: settings, vocabulary and pictures, plus spelling progress.
 /// Changes are saved through an <see cref="IDataWriter"/> (straight to files, or via the watchdog service).
-/// When not installed, the defaults shipped in the app's Data folder are copied in on first run.
+/// When not installed, the defaults shipped in the app's Data folder are copied in on first run,
+/// and words added to the app later are added to the saved list at start-up.
 /// </summary>
 public sealed class DataStore
 {
@@ -60,12 +61,29 @@ public sealed class DataStore
                     File.Copy(defaults, target);
                 }
             }
+
+            AddNewDefaultWords(dataFolder, appBaseDirectory);
         }
 
         var settings = JsonStorage.LoadOrDefault<AppSettings>(Path.Combine(dataFolder, SettingsFile)).Normalised();
         var words = JsonWordRepository.Load(Path.Combine(dataFolder, WordsFile)).ToList();
         var progress = new ProgressService(JsonStorage.LoadOrDefault<List<WordProgress>>(Path.Combine(progressFolder, ProgressFile)));
         return new DataStore(dataFolder, progressFolder, appBaseDirectory, writer, settings, words, progress);
+    }
+
+    /// <summary>When installed, the watchdog service does this instead, as the app cannot change protected files.</summary>
+    private static void AddNewDefaultWords(string dataFolder, string appBaseDirectory)
+    {
+        try
+        {
+            DefaultWordUpdater.AddNewWords(
+                Path.Combine(appBaseDirectory, "Data", WordsFile), Path.Combine(dataFolder, WordsFile));
+        }
+        catch (Exception ex) when (ex is IOException or System.Text.Json.JsonException or UnauthorizedAccessException)
+        {
+            // Carry on with the saved words. If those cannot be read either, Open reports it.
+            System.Diagnostics.Debug.WriteLine($"Could not add new words: {ex.Message}");
+        }
     }
 
     /// <param name="pin">The parent PIN, checked again by the watchdog service when installed.</param>
