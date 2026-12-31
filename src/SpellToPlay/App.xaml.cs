@@ -109,6 +109,7 @@ public partial class App : Application
         }
 
         window.Show();
+        _ = new MiniTimerWindow(_main); // shows and hides itself
         _main.Start();
     }
 

@@ -28,6 +28,9 @@ public sealed class AppSettings
     /// <summary>Mirror the sign pictures for a left-handed child.</summary>
     public bool LeftHandedSigns { get; init; }
 
+    /// <summary>Show the small time-left label at the top of the screen, over games and other programs.</summary>
+    public bool ShowMiniTimer { get; init; } = true;
+
     /// <summary>Which level the timed challenge uses. 0 means all levels.</summary>
     public int ChallengeLevel { get; init; }
 
@@ -44,5 +47,6 @@ public sealed class AppSettings
         SpeechVoice = string.IsNullOrWhiteSpace(SpeechVoice) ? null : SpeechVoice.Trim(),
         EnableSigns = EnableSigns,
         LeftHandedSigns = LeftHandedSigns,
+        ShowMiniTimer = ShowMiniTimer,
     };
 }

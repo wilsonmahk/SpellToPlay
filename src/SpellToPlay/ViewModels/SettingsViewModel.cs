@@ -36,6 +36,7 @@ public sealed class SettingsViewModel : ViewModelBase
     private string _rewardText = "";
     private string _restText = "";
     private bool _enableHints;
+    private bool _showMiniTimer;
     private LevelChoice _challengeLevel;
     private string _settingsMessage = "";
     private bool _settingsMessageIsError;
@@ -96,6 +97,7 @@ public sealed class SettingsViewModel : ViewModelBase
     public string RewardText { get => _rewardText; set => SetField(ref _rewardText, value); }
 
     public string RestText { get => _restText; set => SetField(ref _restText, value); }
+    public bool ShowMiniTimer { get => _showMiniTimer; set => SetField(ref _showMiniTimer, value); }
     public bool EnableHints { get => _enableHints; set => SetField(ref _enableHints, value); }
     public IReadOnlyList<LevelChoice> ChallengeLevelChoices { get; }
     public LevelChoice ChallengeLevel { get => _challengeLevel; set => SetField(ref _challengeLevel, value); }
@@ -225,6 +227,7 @@ public sealed class SettingsViewModel : ViewModelBase
         _rewardText = s.RewardMinutes.ToString();
         _restText = s.RestMinutes.ToString();
         _enableHints = s.EnableVisualHints;
+        _showMiniTimer = s.ShowMiniTimer;
         _enableSpeech = s.EnableSpeech;
         _enableSigns = s.EnableSigns;
         _leftHandedSigns = s.LeftHandedSigns;
@@ -267,6 +270,7 @@ public sealed class SettingsViewModel : ViewModelBase
                 RewardMinutes = reward,
                 RestMinutes = rest,
                 EnableVisualHints = EnableHints,
+                ShowMiniTimer = ShowMiniTimer,
                 EnableSpeech = EnableSpeech,
                 EnableSigns = EnableSigns,
                 LeftHandedSigns = LeftHandedSigns,

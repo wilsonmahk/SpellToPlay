@@ -103,6 +103,12 @@
                                   AutomationProperties.Name="Words used in the timed challenge" />
                         <TextBlock Text="Choose the level that suits your child now, whatever their school year." Style="{StaticResource Hint}" />
 
+                        <CheckBox IsChecked="{Binding ShowMiniTimer}" Margin="0,20,0,0" VerticalContentAlignment="Center">
+                            <TextBlock Text="Show a small timer at the top of the screen, over games and other programs" TextWrapping="Wrap" />
+                        </CheckBox>
+                        <TextBlock Text="Mouse clicks pass through it. It turns amber at 10 minutes and red at 5 minutes."
+                                   Style="{StaticResource Hint}" />
+
                         <CheckBox IsChecked="{Binding EnableHints}" Margin="0,20,0,0" VerticalContentAlignment="Center">
                             <TextBlock Text="Show letter hints (letter boxes, letter count and clues after wrong tries)" TextWrapping="Wrap" />
                         </CheckBox>

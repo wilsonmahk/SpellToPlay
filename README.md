@@ -22,6 +22,7 @@ Everything that changes is kept per Windows user in `%LocalAppData%\SpellToPlay`
 
 - The countdown (default 60 minutes, `challengeIntervalMinutes` in `Data/settings.json`) runs while the app is open. Time while the computer is asleep or off is not counted.
 - When it reaches zero, a full-screen spelling challenge opens. It stays on top, comes back if the child switches away, and ignores Esc and Alt+F4.
+- A small label at the top of the main screen shows the minutes left, over games and other programs. Clicks pass through it. It turns amber at 10 minutes and red at 5, and is hidden during rests and challenges. Turn it off in Parent options > Settings.
 - Finishing the challenge earns `rewardMinutes` (default 60) and the countdown restarts.
 - Closing the main window only minimises it. The app exits only through **🔒 Parent → Exit**, or when Windows signs out or shuts down.
 - The timer is saved to `%LocalAppData%\SpellToPlay\timer.json`, so restarting does not reset it. A challenge that was due reopens straight away.

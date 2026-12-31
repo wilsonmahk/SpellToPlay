@@ -99,6 +99,14 @@ public sealed class MainViewModel : ViewModelBase
         _ => TimerService.Format(_timer.Remaining),
     };
 
+    /// <summary>Only while computer time is counting down: never over the rest screen or a spelling challenge.</summary>
+    public bool ShowMiniTimer =>
+        Store.Settings.ShowMiniTimer && _timer.Phase == TimerPhase.Using && !_challengeOpen && !_shuttingDown;
+
+    public string MiniTimerText => MiniTimer.TextFor(_timer.Remaining);
+
+    public MiniTimerLevel MiniTimerLevel => MiniTimer.LevelFor(_timer.Remaining);
+
     public string StatusText => _timer.Phase switch
     {
         TimerPhase.ChallengeDue => "Finish the spelling challenge to earn more time.",
@@ -264,6 +272,9 @@ public sealed class MainViewModel : ViewModelBase
         OnPropertyChanged(nameof(RemainingText));
         OnPropertyChanged(nameof(StatusText));
         OnPropertyChanged(nameof(RestRemainingText));
+        OnPropertyChanged(nameof(MiniTimerText));
+        OnPropertyChanged(nameof(MiniTimerLevel));
+        OnPropertyChanged(nameof(ShowMiniTimer));
     }
 
     /// <summary>Created when first needed, and again if the parent changes the voice.</summary>
@@ -317,6 +328,7 @@ public sealed class MainViewModel : ViewModelBase
         }
 
         _challengeOpen = true;
+        OnPropertyChanged(nameof(ShowMiniTimer));
         var challenge = new ChallengeViewModel(
             new ChallengeSession(picked, Store.Settings.EnableVisualHints),
             Store.ResolveImagePath,
